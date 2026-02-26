@@ -1,0 +1,88 @@
+/**
+ * 60갑자 일주 캐릭터 정의
+ * 전통 일주 해석을 현대적으로 재해석
+ */
+
+import type { IljuCharacter } from "./saju-engine";
+
+const SIXTY_GAPJA = [
+  "갑자", "을축", "병인", "정묘", "무진", "기사", "경오", "신미", "임신", "계유",
+  "갑술", "을해", "병자", "정축", "무인", "기묘", "경진", "신사", "임오", "계미",
+  "갑신", "을유", "병술", "정해", "무자", "기축", "경인", "신묘", "임진", "계사",
+  "갑오", "을미", "병신", "정유", "무술", "기해", "경자", "신축", "임인", "계묘",
+  "갑진", "을사", "병오", "정미", "무신", "기유", "경술", "신해", "임자", "계축",
+  "갑인", "을묘", "병진", "정사", "무오", "기미", "경신", "신유", "임술", "계해",
+] as const;
+
+export const ILJU_CHARACTER_MAP: Record<string, IljuCharacter> = {
+  default: {
+    emoji: "🔮",
+    title: "신비 수호자",
+    description: "신비로운 에너지를 가진 당신! 직관력이 뛰어나고 감각이 예리해요.",
+    traits: ["직관적", "신비로움", "창의적", "감성적"],
+    compatibility: ["을묘", "병인", "무진"],
+  },
+  갑자: { emoji: "🌊", title: "깊은 사고가", description: "깊은 사고와 내면의 힘. 물처럼 유연하면서도 강인해요.", traits: ["깊이 있는", "유연한", "지적", "침착한"], compatibility: ["을축", "병인", "정묘"] },
+  을축: { emoji: "🌱", title: "성장형", description: "성장과 변화를 사랑하는 당신. 새싹처럼 끊임없이 발전해요.", traits: ["성장 지향", "인내심", "부드러움", "적응력"], compatibility: ["갑자", "병인", "무진"] },
+  병인: { emoji: "🔥", title: "열정의 시초", description: "열정과 리더십이 넘치는 타입! 주변을 밝게 만들어요.", traits: ["열정적", "리더십", "활발한", "도전적"], compatibility: ["을축", "정묘", "무진"] },
+  정묘: { emoji: "✨", title: "은은한 빛", description: "은은한 매력과 세련된 감각. 조용히 빛나는 존재예요.", traits: ["세련된", "감성적", "예술적", "섬세한"], compatibility: ["갑자", "병인", "기사"] },
+  무진: { emoji: "⛰️", title: "든든한 기둥", description: "믿음직하고 안정적인 기둥. 든든한 지원자가 되어줘요.", traits: ["안정적", "신뢰감", "책임감", "끈기"], compatibility: ["을축", "병인", "경신"] },
+  기사: { emoji: "🌙", title: "달빛", description: "차분한 지혜와 내면의 빛. 밤하늘의 달처럼 은은해요.", traits: ["지혜로움", "차분한", "신비로운", "직관적"], compatibility: ["정묘", "경신", "신유"] },
+  경오: { emoji: "⚡", title: "번개 스피릿", description: "강렬한 에너지와 결단력! 번개처럼 빠른 판단력이 있어요.", traits: ["결단력", "에너지", "정의감", "카리스마"], compatibility: ["신유", "임해", "계해"] },
+  신미: { emoji: "🌾", title: "수확의 기쁨", description: "수확의 기쁨을 아는 당신. 노력이 결실을 맺어요.", traits: ["성실함", "인내", "풍요로움", "믿음"], compatibility: ["경오", "임신", "계유"] },
+  임신: { emoji: "💧", title: "유연한 나아감", description: "흐름을 타고 앞으로! 맑고 시원한 에너지가 특징이에요.", traits: ["유연한", "지적", "적응력", "명료함"], compatibility: ["신미", "계유", "갑술"] },
+  계유: { emoji: "🦢", title: "우아한 영혼", description: "우아함과 지혜가 어우러진 타입. 조용한 카리스마가 있어요.", traits: ["우아함", "지혜로움", "예술적", "세련된"], compatibility: ["임신", "갑술", "을해"] },
+  갑술: { emoji: "🛡️", title: "수호자", description: "믿음직한 수호자. 주변을 지키는 든든한 존재예요.", traits: ["책임감", "신뢰함", "보호본능", "성실함"], compatibility: ["계유", "을해", "병자"] },
+  을해: { emoji: "🌿", title: "자연의 치유사", description: "자연처럼 포용적인 마음. 상처를 어루만져줘요.", traits: ["포용적", "치유력", "부드러움", "직관적"], compatibility: ["갑술", "병자", "정축"] },
+  병자: { emoji: "🌅", title: "새벽 에너지", description: "새벽처럼 상쾌한 에너지! 새로운 시작을 이끌어요.", traits: ["활기찬", "희망적", "도전적", "밝음"], compatibility: ["을해", "정축", "무인"] },
+  정축: { emoji: "🕯️", title: "따뜻한 속삭임", description: "은은한 불빛처럼 따뜻한 존재. 조용한 위로가 되어줘요.", traits: ["따뜻한", "섬세한", "인내심", "부드러움"], compatibility: ["병자", "무인", "기묘"] },
+  무인: { emoji: "🏔️", title: "산 정상 탐험가", description: "높은 곳을 향하는 도전자. 산처럼 당당한 기개예요.", traits: ["도전적", "당당함", "리더십", "의지"], compatibility: ["정축", "기묘", "경진"] },
+  기묘: { emoji: "🌸", title: "꽃피는 자", description: "꽃처럼 피어나는 매력. 성장과 아름다움을 추구해요.", traits: ["감성적", "성장", "아름다움", "창의적"], compatibility: ["무인", "경진", "신사"] },
+  경진: { emoji: "⚔️", title: "강인한 심장", description: "용맹함과 지혜를 겸비. 강인한 내면의 힘이 있어요.", traits: ["용맹함", "지혜", "결단력", "카리스마"], compatibility: ["기묘", "신사", "임오"] },
+  신사: { emoji: "🐍", title: "재탄생의 영혼", description: "재탄생의 에너지. 불 속에서도 더 빛나요.", traits: ["회복력", "변화", "지혜", "적응력"], compatibility: ["경진", "임오", "계미"] },
+  임오: { emoji: "☀️", title: "태양빛", description: "태양처럼 밝고 따뜻한 존재. 주변을 환하게 만들어요.", traits: ["밝음", "열정", "포용적", "활발한"], compatibility: ["신사", "계미", "갑신"] },
+  계미: { emoji: "🌙", title: "달 속삭임", description: "달빛처럼 은은한 매력. 차분한 지혜를 품었어요.", traits: ["차분함", "지혜", "감성적", "직관적"], compatibility: ["임오", "갑신", "을유"] },
+  갑신: { emoji: "💎", title: "다이아몬드 코어", description: "날카로운 통찰력과 단단한 의지. 보석처럼 빛나요.", traits: ["통찰력", "원칙적", "강인함", "지적"], compatibility: ["계미", "을유", "병술"] },
+  을유: { emoji: "🦋", title: "변신의 달인", description: "변화를 두려워하지 않는 당신. 아름다운 변신을 거쳐요.", traits: ["변화", "예술적", "섬세함", "적응력"], compatibility: ["갑신", "병술", "정해"] },
+  병술: { emoji: "🔥", title: "열정의 수호자", description: "불꽃처럼 뜨거운 열정. 진실을 지키는 수호자예요.", traits: ["열정", "충성", "정의감", "용기"], compatibility: ["을유", "정해", "무자"] },
+  정해: { emoji: "🌊", title: "넓은 꿈꾼", description: "바다처럼 넓은 상상력. 깊은 감성의 소유자예요.", traits: ["상상력", "감성", "포용적", "직관적"], compatibility: ["병술", "무자", "기축"] },
+  무자: { emoji: "❄️", title: "침착의 핵심", description: "차가운 외관 속 따뜻한 마음. 침착함이 무기예요.", traits: ["침착함", "냉정함", "인내", "깊이"], compatibility: ["정해", "기축", "경인"] },
+  기축: { emoji: "🌍", title: "든든한 기반", description: "땅처럼 든든한 기반. 안정과 신뢰를 주어요.", traits: ["안정적", "신뢰감", "성실함", "포용적"], compatibility: ["무자", "경인", "신묘"] },
+  경인: { emoji: "🐯", title: "당당한 기개", description: "호랑이처럼 당당한 기개. 용기와 리더십이 있어요.", traits: ["용기", "리더십", "당당함", "도전적"], compatibility: ["기축", "신묘", "임진"] },
+  신묘: { emoji: "🐰", title: "은은한 섬세함", description: "토끼처럼 민첩하고 섬세해요. 예술적 감각이 뛰어나요.", traits: ["민첩함", "섬세함", "예술적", "부드러움"], compatibility: ["경인", "임진", "계사"] },
+  임진: { emoji: "🐉", title: "유연한 야망", description: "용의 기운을 타고 날아요. 야망과 지혜를 갖췄어요.", traits: ["야망", "지혜", "도전적", "카리스마"], compatibility: ["신묘", "계사", "갑오"] },
+  계사: { emoji: "🦎", title: "매혹의 달인", description: "매혹적인 매력의 소유자. 신비로움으로 빛나요.", traits: ["매혹적", "신비로움", "지혜", "적응력"], compatibility: ["임진", "갑오", "을미"] },
+  갑오: { emoji: "🐴", title: "자유로운 러너", description: "말처럼 자유롭게 달려요. 열정과 활동력이 넘쳐요.", traits: ["자유로움", "열정", "활동적", "도전적"], compatibility: ["계사", "을미", "병신"] },
+  을미: { emoji: "🐑", title: "따뜻한 포용자", description: "양처럼 부드럽고 따뜻해요. 포용력이 큰 타입이에요.", traits: ["부드러움", "따뜻함", "포용적", "인내심"], compatibility: ["갑오", "병신", "정유"] },
+  병신: { emoji: "🐵", title: "열정의 재치", description: "원숭이처럼 영리하고 재치 있어요. 순발력이 뛰어나요.", traits: ["영리함", "재치", "순발력", "유머"], compatibility: ["을미", "정유", "무술"] },
+  정유: { emoji: "🐓", title: "정확의 빛", description: "닭처럼 정확하고 시간을 잘 지켜요. 아침을 알리는 존재예요.", traits: ["정확함", "규칙적", "세련됨", "자존감"], compatibility: ["병신", "무술", "기해"] },
+  무술: { emoji: "🐕", title: "믿음의 기반", description: "개처럼 충성스럽고 믿음직해요. 든든한 지원자예요.", traits: ["충성", "믿음", "책임감", "보호본능"], compatibility: ["정유", "기해", "경자"] },
+  기해: { emoji: "🐷", title: "풍요의 순수", description: "돼지처럼 풍요로움을 상징해요. 복을 부르는 존재예요.", traits: ["풍요로움", "순수함", "따뜻함", "포용적"], compatibility: ["무술", "경자", "신축"] },
+  경자: { emoji: "🌙", title: "자정의 영혼", description: "자정의 쥐띠, 지혜와 직관이 빛나요. 깊은 내면의 힘이 있어요.", traits: ["직관적", "지혜로움", "침착함", "적응력"], compatibility: ["기해", "신축", "임인"] },
+  신축: { emoji: "🐂", title: "단단한 인내", description: "소처럼 끈기 있고 성실해요. 한 번 정한 길을 끝까지 가요.", traits: ["끈기", "성실함", "인내", "신뢰감"], compatibility: ["경자", "임인", "계묘"] },
+  임인: { emoji: "🐯", title: "유연한 용맹", description: "호랑이의 용기와 물의 지혜. 강하고 유연해요.", traits: ["용기", "지혜", "유연함", "리더십"], compatibility: ["신축", "계묘", "갑진"] },
+  계묘: { emoji: "🐰", title: "깊은 감성", description: "토끼의 부드러움과 물의 깊이. 감성과 직관이 뛰어나요.", traits: ["감성적", "직관적", "부드러움", "예술적"], compatibility: ["임인", "갑진", "을사"] },
+  갑진: { emoji: "🐉", title: "끊임없는 성장", description: "용의 기운과 나무의 성장력. 끊임없이 발전해요.", traits: ["성장", "야망", "리더십", "활력"], compatibility: ["계묘", "을사", "병오"] },
+  을사: { emoji: "🐍", title: "유연한 지혜", description: "뱀의 지혜와 나무의 유연함. 은은한 매력이 있어요.", traits: ["지혜", "유연함", "매혹적", "적응력"], compatibility: ["갑진", "병오", "정미"] },
+  병오: { emoji: "🐴", title: "열정의 질주", description: "말의 열정과 불의 기운. 뜨거운 에너지가 넘쳐요.", traits: ["열정", "활동적", "리더십", "도전적"], compatibility: ["을사", "정미", "무신"] },
+  정미: { emoji: "🐑", title: "포근한 온기", description: "양의 부드러움과 불의 따뜻함. 포근한 존재예요.", traits: ["따뜻함", "부드러움", "예술적", "감성적"], compatibility: ["병오", "무신", "기유"] },
+  무신: { emoji: "🐵", title: "균형의 재치", description: "원숭이의 재치와 땅의 안정. 균형 잡힌 타입이에요.", traits: ["재치", "안정적", "영리함", "적응력"], compatibility: ["정미", "기유", "경술"] },
+  기유: { emoji: "🐓", title: "풍요의 자존", description: "닭의 자존감과 땅의 풍요. 빛나는 존재예요.", traits: ["자존감", "풍요로움", "세련됨", "완벽주의"], compatibility: ["무신", "경술", "신해"] },
+  경술: { emoji: "🐕", title: "강인한 수호자", description: "개의 충성과 금의 강인함. 든든한 수호자예요.", traits: ["충성", "강인함", "원칙적", "신뢰감"], compatibility: ["기유", "신해", "임자"] },
+  신해: { emoji: "🐷", title: "찬란한 순수", description: "돼지의 순수함과 금의 빛. 고급스러운 매력이 있어요.", traits: ["순수함", "고급스러움", "포용적", "지혜로움"], compatibility: ["경술", "임자", "계축"] },
+  임자: { emoji: "🐀", title: "적응의 영리함", description: "쥐의 영리함과 물의 흐름. 지적이고 유연해요.", traits: ["영리함", "유연함", "적응력", "직관적"], compatibility: ["신해", "계축", "갑인"] },
+  계축: { emoji: "🐂", title: "깊은 인내", description: "소의 성실함과 물의 깊이. 믿음직한 기반이 되어줘요.", traits: ["성실함", "깊이", "인내", "신뢰감"], compatibility: ["임자", "갑인", "을묘"] },
+  갑인: { emoji: "🐯", title: "성장의 리더", description: "호랑이의 당당함과 나무의 성장. 리더의 기질이 있어요.", traits: ["당당함", "리더십", "성장", "용기"], compatibility: ["계축", "을묘", "병진"] },
+  을묘: { emoji: "🐰", title: "봄꽃", description: "토끼의 섬세함과 나무의 부드러움. 봄날처럼 상쾌해요.", traits: ["섬세함", "부드러움", "창의적", "감성적"], compatibility: ["갑인", "병진", "정사"] },
+  병진: { emoji: "🐉", title: "열정의 카리스마", description: "용의 카리스마와 불의 열정. 강렬한 존재감이 있어요.", traits: ["카리스마", "열정", "야망", "활력"], compatibility: ["을묘", "정사", "무오"] },
+  정사: { emoji: "🐍", title: "빛나는 매혹", description: "뱀의 지혜와 불의 빛. 매혹적인 매력이 있어요.", traits: ["지혜", "매혹적", "섬세함", "적응력"], compatibility: ["병진", "무오", "기미"] },
+  무오: { emoji: "🐴", title: "균형의 달인", description: "말의 자유로움과 땅의 안정. 균형 잡힌 에너지예요.", traits: ["자유로움", "안정적", "열정", "책임감"], compatibility: ["정사", "기미", "경신"] },
+  기미: { emoji: "🐑", title: "풍년의 온기", description: "양의 포용력과 땅의 풍요. 따뜻하고 든든해요.", traits: ["포용적", "풍요로움", "따뜻함", "성실함"], compatibility: ["무오", "경신", "신유"] },
+  경신: { emoji: "🐵", title: "날카로운 통찰", description: "원숭이의 영리함과 금의 빛. 날카로운 통찰력이 있어요.", traits: ["영리함", "통찰력", "원칙적", "재치"], compatibility: ["기미", "신유", "임술"] },
+  신유: { emoji: "🐓", title: "완벽의 추구", description: "닭의 정확함과 금의 순수. 완벽을 추구해요.", traits: ["정확함", "순수함", "완벽주의", "자존감"], compatibility: ["경신", "임술", "계해"] },
+  임술: { emoji: "🐕", title: "깊은 수호자", description: "개의 충성과 물의 깊이. 믿음직한 파트너예요.", traits: ["충성", "깊이", "직관적", "보호본능"], compatibility: ["신유", "계해", "갑자"] },
+  계해: { emoji: "🐷", title: "운명 탐험가", description: "끝없는 호기심과 탐구심. 운명의 열쇠를 찾아가는 여정 중!", traits: ["탐구적", "직관적", "신비로움", "깊이 있는"], compatibility: ["경오", "임해", "갑자"] },
+};
+
+/** 60갑자 순서 (일주 계산 검증용) */
+export { SIXTY_GAPJA };
